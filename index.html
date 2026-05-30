@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>VELA | creative horizon</title>
+  <!-- modern font and reset -->
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffffff;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, sans-serif;
+      color: #121212;
+      line-height: 1.5;
+    }
+
+    /* smooth container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #111;
+      color: white;
+      font-weight: 500;
+      padding: 12px 30px;
+      border-radius: 60px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline-dark {
+      background: transparent;
+      border-color: #111;
+      color: #111;
+    }
+
+    .btn-outline-dark:hover {
+      background: #1111110c;
+      transform: translateY(-2px);
+    }
+
+    .btn-dark:hover {
+      background: #2c2c2c;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+    }
+
+    /* header */
+    .site-header {
+      padding: 28px 0;
+      border-bottom: 1px solid #efefef;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(4px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #0a0a0a;
+    }
+
+    .logo span {
+      color: #b87333;
+      font-weight: 800;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      margin-left: 2rem;
+      color: #2c2c2c;
+      font-weight: 470;
+      transition: color 0.2s;
+    }
+
+    .nav-menu a:first-child {
+      margin-left: 0;
+    }
+
+    .nav-menu a:hover {
+      color: #b87333;
+    }
+
+    /* hero with split */
+    .hero-split {
+      padding: 100px 0 90px;
+    }
+
+    .hero-two-col {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-text {
+      flex: 1.2;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #f2ede8;
+      padding: 5px 14px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #b87333;
+      margin-bottom: 24px;
+    }
+
+    .hero-text h1 {
+      font-size: clamp(2.6rem, 7vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+
+    .highlight {
+      color: #b87333;
+      border-bottom: 3px solid #ffd6b0;
+    }
+
+    .hero-desc {
+      font-size: 1.2rem;
+      color: #4a4a4e;
+      max-width: 500px;
+      margin: 24px 0 32px;
+    }
+
+    .hero-image {
+      flex: 1;
+      background: #fbf7f2;
+      border-radius: 48px;
+      padding: 16px;
+      text-align: center;
+      box-shadow: 0 20px 35px -10px rgba(0,0,0,0.05);
+    }
+
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 32px;
+    }
+
+    /* featured work grid */
+    .work-section {
+      padding: 80px 0;
+      background: #fefaf7;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .section-header h2 {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-header p {
+      color: #5c5c62;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .work-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .work-card {
+      background: white;
+      border-radius: 32px;
+      overflow: hidden;
+      flex: 1;
+      min-width: 260px;
+      max-width: 360px;
+      transition: transform 0.25s, box-shadow 0.25s;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+      border: 1px solid #f0e4d8;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 36px -12px rgba(0,0,0,0.12);
+      border-color: #e4cfbf;
+    }
+
+    .work-img {
+      background: #e9dfd3;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .work-info {
+      padding: 24px 24px 28px;
+    }
+
+    .work-info h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .work-tag {
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+      font-weight: 600;
+      color: #b87333;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    /* values / stats */
+    .stats {
+      padding: 70px 0;
+      background: #ffffff;
+    }
+
+    .stats-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      text-align: center;
+    }
+
+    .stat-item {
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .stat-number {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: #b87333;
+      line-height: 1;
+    }
+
+    /* blog preview / news */
+    .insights {
+      padding: 80px 0;
+      background: #f7f3ef;
+    }
+
+    .blog-cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .blog-item {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 350px;
+      transition: all 0.2s;
+    }
+
+    .blog-item small {
+      color: #b87333;
+      font-weight: 500;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+      letter-spacing: 1px;
+    }
+
+    .blog-item h4 {
+      font-size: 1.4rem;
+      margin: 12px 0 10px;
+    }
+
+    .read-link {
+      margin-top: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 500;
+      color: #b87333;
+      text-decoration: none;
+    }
+
+    /* CTA form minimal */
+    .newsletter {
+      padding: 80px 0;
+      background: #1a1a1a;
+      color: white;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .newsletter p {
+      opacity: 0.8;
+      max-width: 460px;
+      margin: 0 auto 36px auto;
+    }
+
+    .form-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .form-group input {
+      flex: 2;
+      padding: 14px 20px;
+      border-radius: 60px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      background: #2c2c2e;
+      color: white;
+    }
+
+    .form-group input::placeholder {
+      color: #aaa;
+    }
+
+    .form-group button {
+      background: #b87333;
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .form-group button:hover {
+      background: #d48c4a;
+      transform: scale(0.98);
+    }
+
+    /* footer alternative */
+    .footer-modern {
+      background: #0f0f0f;
+      color: #ccc;
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col p {
+      max-width: 260px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: #ababab;
+    }
+
+    .footer-col h4 {
+      color: white;
+      margin-bottom: 20px;
+      font-size: 1.1rem;
+    }
+
+    .footer-col a {
+      display: block;
+      color: #bcbcbc;
+      text-decoration: none;
+      margin-bottom: 12px;
+      font-size: 0.9rem;
+    }
+
+    .footer-col a:hover {
+      color: #b87333;
+    }
+
+    .copyright-foot {
+      text-align: center;
+      border-top: 1px solid #262626;
+      padding-top: 32px;
+      font-size: 0.8rem;
+    }
+
+    /* responsive */
+    @media (max-width: 780px) {
+      .container {
+        padding: 0 24px;
+      }
+      .nav-menu a {
+        margin-left: 1rem;
+      }
+      .hero-two-col {
+        flex-direction: column-reverse;
+      }
+      .hero-text {
+        text-align: center;
+      }
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-buttons {
+        justify-content: center;
+      }
+      .stats-flex {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-menu a {
+        margin-left: 0;
+        margin-right: 1rem;
+      }
+      .form-group {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <div class="header-flex">
+      <div class="logo">VELA<span>.</span></div>
+      <div class="nav-menu">
+        <a href="#">Studio</a>
+        <a href="#">Work</a>
+        <a href="#">Journal</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- hero -->
+  <section class="hero-split">
+    <div class="container">
+      <div class="hero-two-col">
+        <div class="hero-text">
+          <div class="hero-badge">✦ art meets function</div>
+          <h1>Design that <span class="highlight">resonates</span>, stories that stay.</h1>
+          <p class="hero-desc">We craft timeless digital identities for brands, studios, and creators — minimal yet memorable.</p>
+          <div class="hero-buttons" style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#" class="btn btn-dark">View projects →</a>
+            <a href="#" class="btn btn-outline-dark">Book a call</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <svg width="360" height="300" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M70 180 L140 110 L220 150 L310 100 L340 160 L280 220 L190 200 L110 250 L70 180Z" fill="#F0E2D4" stroke="#B87333" stroke-width="2" stroke-linejoin="round" />
+            <circle cx="200" cy="150" r="32" fill="#FFF5EA" stroke="#C28653" stroke-width="2" />
+            <path d="M185 145 L215 145 M200 132 L200 158" stroke="#B87333" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="250" y="190" width="80" height="40" rx="12" fill="#B87333" fill-opacity="0.1" stroke="#B87333" stroke-width="1.5" />
+            <text x="260" y="216" font-family="system-ui" font-size="12" fill="#7A4A28" font-weight="500">creative code</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- featured work -->
+  <section class="work-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Selected projects</h2>
+        <p>Real solutions, human-centered design — each project is a partnership.</p>
+      </div>
+      <div class="work-grid">
+        <div class="work-card">
+          <div class="work-img">
+            <svg width="140" height="100" viewBox="0 0 200 120" fill="none">
+              <rect x="20" y="20" width="160" height="80" rx="16" fill="#E4D4C4" />
+              <circle cx="70" cy="60" r="14" fill="#C5AA8F" />
+              <circle cx="120" cy="60" r="14" fill="#C5AA8F" />
+              <path d="M85 75 L100 90 L115 75" stroke="#7A562E" stroke-width="3" fill="none" />
+            </svg>
+          </div>
+          <div class="work-info">
+            <span class="work-tag">brand identity</span>
+            <h3>NOMAD</h3>
+            <p>Visual language, packaging and web experience for travel accessories brand.</p>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-img">
+            <svg width="140" height="100" viewBox="0 0 200 120" fill="none">
+              <rect x="30" y="30" width="140" height="60" rx="20" fill="#D6C3B1" />
+              <line x1="50" y1="60" x2="80" y2="45" stroke="#7A562E" stroke-width="3" stroke-linecap="round" />
+              <line x1="120" y1="45" x2="150" y2="60" stroke="#7A562E" stroke-width="3" stroke-linecap="round" />
+              <line x1="80" y1="75" x2="120" y2="75" stroke="#7A562E" stroke-width="3" />
+            </svg>
+          </div>
+          <div class="work-info">
+            <span class="work-tag">web design</span>
+            <h3>OAK STUDIO</h3>
+            <p>Minimal portfolio with immersive typography and editorial grid.</p>
+          </div>
+        </div>
+        <div class="work-card">
+          <div class="work-img">
+            <svg width="140" height="100" viewBox="0 0 200 120" fill="none">
+              <circle cx="100" cy="60" r="36" fill="#EADBCF" />
+              <path d="M85 60 L115 60 M100 45 L100 75" stroke="#B87333" stroke-width="3" />
+            </svg>
+          </div>
+          <div class="work-info">
+            <span class="work-tag">interactive</span>
+            <h3>LUNA AI</h3>
+            <p>Landing page with smooth micro-interactions and next-gen aesthetics.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- stats / value proposition -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-flex">
+        <div class="stat-item">
+          <div class="stat-number">120+</div>
+          <p>projects delivered</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24</div>
+          <p>creative partners</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100%</div>
+          <p>client satisfaction*</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">4.9</div>
+          <p>average rating</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- insights / articles -->
+  <section class="insights">
+    <div class="container">
+      <div class="section-header">
+        <h2>From the journal</h2>
+        <p>Thoughts on creativity, design systems, and modern web.</p>
+      </div>
+      <div class="blog-cards">
+        <div class="blog-item">
+          <small>Design process</small>
+          <h4>Why minimalism wins in 2026</h4>
+          <p>Exploring how reduction creates clarity and stronger emotional connection with users.</p>
+          <a href="#" class="read-link">Read more →</a>
+        </div>
+        <div class="blog-item">
+          <small>development</small>
+          <h4>Static sites with soul</h4>
+          <p>How to craft performant and expressive websites without heavy frameworks.</p>
+          <a href="#" class="read-link">Read more →</a>
+        </div>
+        <div class="blog-item">
+          <small>culture</small>
+          <h4>Collaboration in remote era</h4>
+          <p>Tools and routines that keep creative energy alive across distances.</p>
+          <a href="#" class="read-link">Read more →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- newsletter & subtle CTA -->
+  <section class="newsletter">
+    <div class="container">
+      <h2>Get studio updates</h2>
+      <p>Fresh insights, case studies and design resources — no spam, ever.</p>
+      <div class="form-group">
+        <input type="email" placeholder="your@email.com" aria-label="Email">
+        <button type="button">Subscribe →</button>
+      </div>
+      <p style="font-size: 0.7rem; margin-top: 20px; opacity: 0.6;">We respect your inbox. Unsubscribe anytime.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer-modern">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="logo" style="color:white; margin-bottom: 10px;">VELA<span style="color:#b87333;">.</span></div>
+        <p>Design studio crafting digital experiences with warmth and precision.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#">Work</a>
+        <a href="#">Services</a>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+      </div>
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <a href="#">hello@vela.studio</a>
+        <a href="#">Instagram</a>
+        <a href="#">LinkedIn</a>
+        <a href="#">Twitter</a>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy</a>
+        <a href="#">Imprint</a>
+      </div>
+    </div>
+    <div class="copyright-foot">
+      © 2026 VELA — timeless design, human first. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<!-- simple interactive note / static but friendly -->
+<script>
+  (function() {
+    console.log('🌿 VELA | clean static HTML — ready for inspiration.');
+    const subscribeBtn = document.querySelector('.form-group button');
+    if(subscribeBtn) {
+      subscribeBtn.addEventListener('click', function() {
+        const inputField = document.querySelector('.form-group input');
+        if(inputField && inputField.value.trim() !== '') {
+          alert(`✨ Thanks for subscribing! (demo) ${inputField.value}`);
+          inputField.value = '';
+        } else {
+          alert('Please enter an email address to stay updated.');
+        }
+      });
+    }
+    // small hover for stat numbers fun
+    const stats = document.querySelectorAll('.stat-number');
+    stats.forEach(stat => {
+      stat.style.transition = 'all 0.2s';
+      stat.addEventListener('mouseenter', () => {
+        stat.style.opacity = '0.8';
+      });
+      stat.addEventListener('mouseleave', () => {
+        stat.style.opacity = '1';
+      });
+    });
+  })();
+</script>
+</body>
+</html>
